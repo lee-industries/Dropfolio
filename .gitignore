@@ -4,3 +4,20 @@ node_modules/
 next-env.d.ts
 .env*
 !.env.example
+
+.next-store/
+
+# Local management tooling and historical admin source never go to GitHub.
+.local-admin/
+archive/
+
+# Local inventory data and photographs.
+/dropfolio_inventory/
+
+**/dropfolio_nfl_inventory.json
+/dropfolio_nfl_inventory/
+/dropfolio_nba_inventory/
+
+# Local Vercel project link and downloaded deployment configuration.
+.vercel/
+.vercel

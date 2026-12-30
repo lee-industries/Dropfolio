@@ -1,15 +1,28 @@
+import { ClerkProvider } from '@clerk/nextjs';
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: { default: 'Dropfolio · Curated card drops', template: '%s · Dropfolio' },
-  description: 'Curated Pokémon and sports card sets. Take the whole set at one flat price, pull a mystery card if it goes unclaimed, or shop singles.',
+  title: { default: 'Dropfolio · Sports cards. Made personal.', template: '%s · Dropfolio' },
+  icons: { icon: '/brand/dropfolio-profile.jpg', apple: '/brand/dropfolio-profile.jpg' },
+  description: 'Sports-card singles, curated collections, and highlights from the live table. Collect around the teams you love with Dropfolio.',
 };
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#0b0c10' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#08090b' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return <html lang="en">
-    <body>{children}</body>
+    <body>
+      <ClerkProvider
+        signInUrl="/sign-in"
+        signUpUrl="/sign-up"
+        signInFallbackRedirectUrl="/onboarding"
+        signUpFallbackRedirectUrl="/onboarding"
+        signUpForceRedirectUrl="/onboarding"
+        appearance={{ variables: { colorPrimary: '#f4d34d', colorBackground: '#111316', borderRadius: '0.75rem', fontFamily: 'inherit' } }}
+      >
+        {children}
+      </ClerkProvider>
+    </body>
   </html>;
 }

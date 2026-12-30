@@ -1,3 +1,4 @@
+import { requireOnboardedUser } from '@/lib/server/access';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PostCard, PostImage, PostMeta } from '@/components/blog';
@@ -9,6 +10,7 @@ export const dynamic = 'force-dynamic';
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  await requireOnboardedUser();
   const post = await blog.readPost((await params).slug);
   if (!post) return { title: 'Blog' };
   const image = post.og_image ?? post.feature_image;
@@ -24,6 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PostPage({ params }: Props) {
+  await requireOnboardedUser();
   const post = await blog.readPost((await params).slug);
   if (!post) notFound();
   // Related: more from the same primary tag, else the latest posts.

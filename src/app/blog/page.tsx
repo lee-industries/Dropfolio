@@ -1,3 +1,4 @@
+import { requireOnboardedUser } from '@/lib/server/access';
 import type { Metadata } from 'next';
 import { Pagination, PostCard, TagChips } from '@/components/blog';
 import { SiteFooter, SiteHeader } from '@/components/site-chrome';
@@ -7,6 +8,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Blog', description: 'Collecting guides, drop news and how Dropfolio works.' };
 
 export default async function BlogPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+  await requireOnboardedUser();
   const page = Math.max(1, Number((await searchParams).page) || 1);
   const [{ posts, meta }, tags] = await Promise.all([blog.browsePosts({ page, limit: 9 }), blog.browseTags()]);
   // The newest featured post leads the first page.

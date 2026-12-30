@@ -1,14 +1,17 @@
-/** The storefront's header and footer. */
+import { isComingSoon } from '@/lib/coming-soon';
+import { Suspense } from 'react';
+import { HeaderAccount } from './header-account';
+import { SiteNavigation } from './site-navigation';
+/** Navigation combines the collector tier and account controls. */
 export function SiteHeader() {
-  return <header className="site-header">
-    <a className="logo" href="/"><span className="logo-mark" aria-hidden="true">◆</span>Dropfolio</a>
-    <nav><a href="/#sets">Sets</a><a href="/#mystery">Mystery</a><a href="/shop">Shop</a><a href="/blog">Blog</a><a href="/#how">How it works</a></nav>
-  </header>;
+  const comingSoon = isComingSoon();
+  return <header className={`site-header${comingSoon ? ' site-header-launch' : ''}`}><Suspense fallback={<SiteNavigation preferences={null} loading comingSoon={comingSoon} />}><HeaderAccount comingSoon={comingSoon} /></Suspense></header>;
 }
 
 export function SiteFooter() {
+  const comingSoon = isComingSoon();
   return <footer className="site-footer">
-    <span>© {new Date().getFullYear()} Dropfolio · Curated Pokémon and sports card drops</span>
-    <nav><a href="/blog">Blog</a><a href="/shop">Shop</a><a href="/admin">Admin</a></nav>
+    <div className="footer-brand"><img src="/brand/dropfolio-profile.jpg" width={44} height={44} alt="" loading="lazy" /><div><strong className="brand-wordmark">Dropfolio</strong><span>Sports cards. Made personal.</span><small>© {new Date().getFullYear()} Dropfolio</small></div></div>
+    <nav>{comingSoon ? <a href="https://www.whatnot.com/user/dropfolio" target="_blank" rel="noopener noreferrer">Whatnot ↗</a> : <><a href="/blog">Blog</a><a href="/drops">Drops</a></>}</nav>
   </footer>;
 }

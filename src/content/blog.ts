@@ -1,133 +1,37 @@
-/**
- * Sample blog content, written the way it would be in Ghost: each post's title, slug, HTML body, excerpt, tags and
- * authors. The blog reads it through src/lib/blog, which returns it in Ghost Content API shape. When the blog moves to
- * Ghost, these posts can be recreated there and this file deleted.
- *
- * Tags and authors are referenced by slug; a post's first tag is its primary tag.
- */
+/** Local sports-card editorial content, using the existing Ghost-shaped source. */
 import type { LocalBlog } from '@/lib/blog/local';
-
 export const BLOG: LocalBlog = {
-  authors: [
-    { id: 'author-dropfolio', name: 'Dropfolio', slug: 'dropfolio', bio: 'Curated Pokémon and sports card drops.' },
-  ],
+  authors: [{ id: 'author-dropfolio', name: 'Dropfolio', slug: 'dropfolio', bio: 'Sports cards. Made personal. Singles, collections, and stories from the live table.', profile_image: '/brand/dropfolio-profile.jpg' }],
   tags: [
-    { id: 'tag-drops', name: 'Drops', slug: 'drops', description: 'How Dropfolio sets, mystery pulls and the shop work.' },
-    { id: 'tag-guides', name: 'Guides', slug: 'guides', description: 'Collecting know-how, from grading to parallels.' },
-    { id: 'tag-pokemon', name: 'Pokémon', slug: 'pokemon', description: 'Pokémon TCG cards, sets and languages.' },
-    { id: 'tag-sports', name: 'Sports', slug: 'sports', description: 'Baseball, basketball and football cards.' },
-    { id: 'tag-grading', name: 'Grading', slug: 'grading', description: 'Slabs, grades and what they mean for value.' },
+    { id: 'tag-drops', name: 'Drops', slug: 'drops', description: 'Sports-card singles, curated collections, and what’s in the spotlight.' },
+    { id: 'tag-guides', name: 'Guides', slug: 'guides', description: 'A closer look at collecting sports cards.' },
+    { id: 'tag-sports', name: 'Sports cards', slug: 'sports', description: 'Football, basketball, and baseball collecting.' },
+    { id: 'tag-grading', name: 'Condition', slug: 'grading', description: 'Raw cards, slabs, and checking the details.' },
+    { id: 'tag-live', name: 'The live table', slug: 'live-table', description: 'Whatnot spotlights and the stories behind the cards.' },
   ],
   posts: [
     {
-      id: 'post-how-sets-work',
-      title: 'How Dropfolio sets work',
-      slug: 'how-dropfolio-sets-work',
-      status: 'published',
-      published_at: '2026-11-24T15:00:00.000Z',
-      featured: true,
-      custom_excerpt: 'Every drop is a hand-built set at one flat price for a limited time. Here’s what happens from the moment a set goes on sale to the last mystery pull.',
-      tags: ['drops', 'guides'],
-      authors: ['dropfolio'],
-      html: `
-<p>Every Dropfolio drop starts as a set we build by hand: cards that belong together, from one chase card down to the supporting pieces. Each set goes on sale at <strong>one flat price</strong> for a limited time.</p>
-<h2>Take the whole set</h2>
-<p>While a set is on sale, the first person to buy it gets every card in it. There's no bidding and no waiting for an auction to close. The price you see is the price you pay, and if it changes before you check out you'll be asked to refresh instead of being charged something different.</p>
-<h2>Not taken? It becomes mystery pulls</h2>
-<p>If nobody buys the set before the clock runs out, it's sealed into individual <strong>mystery pulls</strong>. Each pull is one random card from the set at a single low price, and you see what you got the moment you pull it. The set's page still shows every card that's in there, so you know the odds.</p>
-<h2>What's left goes back</h2>
-<p>When the mystery window closes, or every pull is gone, any cards left over go back into the collection. Some of them turn up again later, in a new set or as singles in the <a href="/shop">shop</a>.</p>
-<blockquote>Watch the <a href="/#sets">sets on sale</a> on the home page. Sets come and go quickly.</blockquote>`,
+      id: 'post-how-sets-work', title: 'Singles, collections, and your next drop', slug: 'how-dropfolio-sets-work', status: 'published', published_at: '2026-11-24T15:00:00.000Z', featured: true,
+      custom_excerpt: 'A card for your team, or a collection built around a theme. Find your way into the next Dropfolio drop.', tags: ['drops', 'guides'], authors: ['dropfolio'],
+      html: `<p>Dropfolio is for sports-card collectors who know their teams and look forward to the next drop. Start with a player you follow, a favorite franchise, or a set you want to build.</p><h2>A single for your collection</h2><p>Singles are individual cards. Open a listing to see its photos, description, and price before continuing to Stripe checkout.</p><h2>A collection with a shared story</h2><p>Collections bring multiple cards into one product, with a theme such as a hometown team or a seasonal selection. Read the description to see what is included and check the images for the individual cards.</p><h2>Follow the spotlight</h2><p>The monthly and Whatnot weekly highlights feature selected cards from our inventory. Visit <a href="/drops">Drops</a> to explore the current singles and collections.</p>`,
     },
     {
-      id: 'post-mystery-pulls',
-      title: 'Mystery pulls, explained',
-      slug: 'mystery-pulls-explained',
-      status: 'published',
-      published_at: '2026-11-26T15:00:00.000Z',
-      tags: ['drops'],
-      authors: ['dropfolio'],
-      html: `
-<p>A mystery pull is the second life of a set that didn't sell whole. Instead of one buyer taking everything, every card in the set becomes its own sealed pull at the same flat price.</p>
-<h2>You can see what's in the set</h2>
-<p>Nothing is hidden about the contents: the set's page lists every card that's still sealed. What you don't know is which one you'll get. That's the fun of it, and the reason the price per pull is usually well under the value of the best cards in the set.</p>
-<h2>Every pull is fair</h2>
-<p>Each pull picks a random card from the ones still sealed, and a card can only be pulled once, even if two people pull at the same second. Pulled cards are marked as gone on the set's page so everyone sees how many are left.</p>
-<h2>When pulls close</h2>
-<p>Pulls stay open for a set window after the sale ends, or until every card has been pulled. Whatever's left after that goes back into the collection.</p>`,
+      id: 'post-collect-your-team', title: 'Build a collection around your team', slug: 'collect-your-team', status: 'published', published_at: '2026-11-26T15:00:00.000Z', tags: ['sports', 'guides'], authors: ['dropfolio'],
+      html: `<p>A team collection gives every card a place. It might follow a favorite player, a rookie class, a season you remember, or the franchise you grew up watching.</p><h2>Choose your focus</h2><p>Start with something personal. A small group of cards you enjoy can be more satisfying than a stack bought without a plan.</p><h2>Tell us what you’re looking for</h2><p>Your Dropfolio profile has primary and secondary team preferences. Use the Looking for note in <a href="/settings">Settings</a> to jot down players, sets, eras, or parallels that interest you.</p><h2>Leave room for a surprise favorite</h2><p>Browse the collections alongside the singles. You may find a supporting player, a different design, or a card that brings back a game you had almost forgotten.</p>`,
     },
     {
-      id: 'post-raw-vs-graded',
-      title: 'Raw vs graded: what a slab means for a card',
-      slug: 'raw-vs-graded',
-      status: 'published',
-      published_at: '2026-11-18T15:00:00.000Z',
-      custom_excerpt: 'PSA, BGS, CGC: what grading companies do, what the numbers mean, and when a raw card is the better buy.',
-      tags: ['grading', 'guides'],
-      authors: ['dropfolio'],
-      html: `
-<p>A <strong>raw</strong> card is just the card. A <strong>graded</strong> card has been sent to a grading company, inspected, given a grade, and sealed in a tamper-evident plastic case: the slab.</p>
-<h2>What the grade measures</h2>
-<p>Graders look at four things: <em>centering</em> (how evenly the borders frame the picture), <em>corners</em>, <em>edges</em> and <em>surface</em> (scratches, print lines, dents). Most graders use a 1–10 scale, where 10 is as close to perfect as the card gets.</p>
-<ul>
-<li><strong>PSA</strong> is the most widely traded. A PSA 10 is “Gem Mint”.</li>
-<li><strong>BGS</strong> (Beckett) adds half-point grades and can print subgrades for each of the four areas.</li>
-<li><strong>CGC</strong> grades many trading card games, including Pokémon, on its own 1–10 scale.</li>
-</ul>
-<h2>Why it matters for price</h2>
-<p>The grade is a trusted, second opinion on condition, so a high grade can be worth many times the raw card. Every slab also carries a certification number you can look up on the grader's site to check it's genuine.</p>
-<h2>When raw is the better buy</h2>
-<p>Grading costs money and takes time, and not every card earns a top grade. For cards you want to play with or display, or where the grade wouldn't add much, raw is often the smarter way in. Every card in our sets and shop is labelled as raw or with its grader and grade.</p>`,
+      id: 'post-raw-vs-graded', title: 'Raw or graded? Look at the card first', slug: 'raw-vs-graded', status: 'published', published_at: '2026-11-18T15:00:00.000Z', tags: ['grading', 'guides'], authors: ['dropfolio'],
+      custom_excerpt: 'Photos, condition notes, and the label on the slab all help you understand the card in front of you.',
+      html: `<p>A raw card is an unslabbed card. A graded card comes in a grading company’s holder with a label identifying the card and its assessment.</p><h2>Read the listing and label</h2><p>Check the player, year, set, card number, and any parallel information. On a slab, check the grading company and the label details rather than relying on the listing title alone.</p><h2>Use both sides</h2><p>Front and back photos can reveal details that a quick glance misses. Look at corners, edges, surface marks, and the overall presentation. Ask for clarification when a detail matters to you.</p><h2>Collect what you enjoy</h2><p>Condition is one part of the decision. Your connection to the player, team, or design matters too. Browse the <a href="/drops">current drops</a> with your own collecting goals in mind.</p>`,
     },
     {
-      id: 'post-japanese-pokemon',
-      title: 'Why collectors chase Japanese Pokémon cards',
-      slug: 'japanese-pokemon-cards',
-      status: 'published',
-      published_at: '2026-11-20T15:00:00.000Z',
-      tags: ['pokemon', 'guides'],
-      authors: ['dropfolio'],
-      html: `
-<p>The Pokémon Trading Card Game started in Japan, and Japanese sets still come out first. Many collectors keep a Japanese side to their collection, and some collect nothing else.</p>
-<h2>What's different</h2>
-<ul>
-<li><strong>Different sets.</strong> Japanese releases are often split and combined differently from the English sets they become, and some cards and promos only ever came out in Japanese.</li>
-<li><strong>The look.</strong> Collectors often prize Japanese cards for their print and card-stock quality, and the art is the same.</li>
-<li><strong>Price.</strong> Japanese versions of popular cards can cost less than their English twins, which makes them a good way into a chase card.</li>
-</ul>
-<h2>How we label them</h2>
-<p>Every card on Dropfolio shows its language when it isn't English. Look for the <em>Japanese</em> tag on set pages and in the <a href="/shop?kind=pokemon">Pokémon shop</a>.</p>`,
+      id: 'post-live-table', title: 'From the live table to your collection', slug: 'from-the-live-table', status: 'published', published_at: '2026-11-20T15:00:00.000Z', tags: ['live-table', 'sports'], authors: ['dropfolio'],
+      html: `<p>If you know Dropfolio from Whatnot, you’ll recognize the black, silver, and gold. The website is another place to follow the cards and the collection.</p><h2>A weekly spotlight</h2><p>Our Whatnot highlight of the week features a selected inventory card. It is a place to take a closer look at the details behind the live-table moment.</p><h2>A monthly standout</h2><p>The monthly highlight gives another card its time in the spotlight. The featured selections are updated by Dropfolio, so check back to see what changes.</p><h2>Keep your wish list close</h2><p>Your Looking for note is a short way to share what you collect. Keep it current in <a href="/settings">Settings</a>, whether that means a favorite player, a hometown team, or a particular set.</p>`,
     },
     {
-      id: 'post-reading-sports-cards',
-      title: 'Reading a sports card: parallels, inserts and serial numbers',
-      slug: 'reading-a-sports-card',
-      status: 'published',
-      published_at: '2026-11-28T15:00:00.000Z',
-      tags: ['sports', 'guides'],
-      authors: ['dropfolio'],
-      html: `
-<p>Two cards of the same player from the same product can be worth wildly different amounts. The difference is usually in a few words on the listing: the parallel, the insert set, and the serial number.</p>
-<h2>Base, parallels and inserts</h2>
-<ul>
-<li>The <strong>base</strong> card is the standard version in the main set.</li>
-<li>A <strong>parallel</strong> is the same card in a different finish or color: Silver, Gold, a refractor. Rarer parallels are worth more.</li>
-<li>An <strong>insert</strong> is a card from a themed subset inside the product, with its own design and numbering.</li>
-</ul>
-<h2>Serial numbers</h2>
-<p>Some parallels are stamped with a number like <strong>37/50</strong>: this is copy 37 of only 50 made. The lower the print run, the scarcer the card. A card numbered to the player's jersey number, or a 1/1, gets extra attention.</p>
-<h2>Where to find it on Dropfolio</h2>
-<p>Our sports cards list the year, manufacturer and product first, then any insert set, parallel, card number and serial number. For example: <em>2023 Panini Prizm · Gold · #101 · 7/10</em>.</p>`,
+      id: 'post-reading-sports-cards', title: 'Reading a sports card: sets, parallels, and serial numbers', slug: 'reading-a-sports-card', status: 'published', published_at: '2026-11-28T15:00:00.000Z', tags: ['sports', 'guides'], authors: ['dropfolio'],
+      html: `<p>The player is the starting point. The year, manufacturer, set, and card number help identify the specific card you’re looking at.</p><h2>Compare the details</h2><p>A parallel uses a different finish or variation of a card’s design. An insert belongs to a themed subset. Similar-looking cards can have different names and numbering, so compare the listing with the photos.</p><h2>Check the numbering</h2><p>A printed serial such as 37/50 identifies a copy within a numbered run. Keep the printed serial distinct from the card number in the set.</p><h2>Make your own checklist</h2><p>Write down the version you’re collecting and what details you still need to confirm. Use that checklist when browsing <a href="/drops">singles and collections</a>, and add a short version to your Looking for note.</p>`,
     },
-    {
-      id: 'post-draft-holiday',
-      title: 'Holiday drop schedule',
-      slug: 'holiday-drop-schedule',
-      status: 'draft',
-      published_at: '2026-12-15T15:00:00.000Z',
-      tags: ['drops'],
-      authors: ['dropfolio'],
-      html: '<p>Draft: not shown on the site until it’s published.</p>',
-    },
+    { id: 'post-draft-holiday', title: 'Holiday collection preview', slug: 'holiday-drop-schedule', status: 'draft', published_at: '2026-12-15T15:00:00.000Z', tags: ['drops'], authors: ['dropfolio'], html: '<p>Draft collection preview. Details will be published when ready.</p>' },
   ],
 };

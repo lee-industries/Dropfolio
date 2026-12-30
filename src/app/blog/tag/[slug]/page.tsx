@@ -1,3 +1,4 @@
+import { requireOnboardedUser } from '@/lib/server/access';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Pagination, PostCard, TagChips } from '@/components/blog';
@@ -9,11 +10,13 @@ export const dynamic = 'force-dynamic';
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ page?: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  await requireOnboardedUser();
   const tag = await blog.readTag((await params).slug);
   return { title: tag ? tag.meta_title ?? `${tag.name} · Blog` : 'Blog', description: tag?.meta_description ?? tag?.description ?? undefined };
 }
 
 export default async function TagPage({ params, searchParams }: Props) {
+  await requireOnboardedUser();
   const { slug } = await params;
   const page = Math.max(1, Number((await searchParams).page) || 1);
   const tag = await blog.readTag(slug);

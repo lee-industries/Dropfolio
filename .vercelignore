@@ -1,0 +1,17 @@
+.local-admin/
+archive/
+.env
+.env.*
+.git/
+dropfolio_inventory/
+
+**/dropfolio_nfl_inventory.json
+dropfolio_nfl_inventory/
+dropfolio_nba_inventory/
+
+# Build locally generated artifacts again on Vercel; never upload local caches.
+node_modules/
+.next/
+.next-store/
+.vercel/
+*.tsbuildinfo
