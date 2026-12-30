@@ -52,7 +52,7 @@ The production instance starts with no users. Development accounts, their teams,
 
 1. Sign into the existing Vercel account. CLI access, if needed: `npx -y vercel@latest login`.
 2. Select or import `lee-industries/Dropfolio`. Confirm the intended project before linking or uploading secrets.
-3. Framework: **Next.js**. Root directory: **`.`** (this repository is the app, not its parent workspace). Build command: `npm run build`. Install command: default/npm. Leave the framework output setting automatic; Next.js already configures `.next-store`.
+3. Framework: **Next.js**. Root directory: **`.`** (this repository is the app, not its parent workspace). Build command: `npm run build`. Install command: default/npm. Set Output Directory to `.next-store`, matching `next.config.ts` and the repository’s `vercel.json`.
 4. The website currently points to Squarespace. Changing its root/www records moves the public website away from that host; leave mail records and Clerk records intact. Add `dropfolio.cards` to the project's Domains. Add `www.dropfolio.cards` only if desired and redirect it to the primary domain. Follow Vercel's DNS instructions for these website hosts.
 5. Set the following **Production** environment variables before deploying the current source:
 
@@ -96,6 +96,6 @@ Official references: [Clerk production setup](https://clerk.com/docs/guides/deve
 
 ## Vercel 404 after a successful build
 
-The initial hosting project had its framework unset (Other). In that mode the Next.js build can succeed while Vercel publishes only static files, leaving `/` and `/coming-soon` at platform 404. The repository now pins `framework: "nextjs"` in `vercel.json`, and the project preset is Next.js. Keep output-directory override off so the Next.js adapter reads `distDir: ".next-store"` from `next.config.ts`. No catch-all HTML rewrite is needed. Set `COMING_SOON=true` and matching Clerk keys before redeploying.
+The initial hosting project had its framework unset (Other). In that mode the Next.js build can succeed while Vercel publishes only static files, leaving `/` and `/coming-soon` at platform 404. The repository now pins `framework: "nextjs"` in `vercel.json`, and the project preset is Next.js. Set Output Directory to `.next-store` to match `distDir` in `next.config.ts`; the default `.next` causes `NEXT_OUTPUT_DIR_MISSING` on this project. No catch-all HTML rewrite is needed. Set `COMING_SOON=true` and matching Clerk keys before redeploying.
 
 The temporary `https://dropfolio-eosin.vercel.app` test site uses the existing Clerk **development** instance by user choice, with `COMING_SOON=true`. This is separate from the intended `dropfolio.cards` production launch. Replace both Clerk keys with a matching production pair and complete domain DNS/Google setup before collecting real customer registrations.
