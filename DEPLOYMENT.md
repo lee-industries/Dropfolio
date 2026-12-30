@@ -93,3 +93,9 @@ There is no database or additional preference-storage service to provision. Cler
 `COMING_SOON` does not switch off on a date. Keep it `true` for prelaunch signups. Set it to `false` and redeploy only when the storefront and subscription/billing experience are ready. This restores normal storefront routing and closes free prelaunch team editing.
 
 Official references: [Clerk production setup](https://clerk.com/docs/guides/development/deployment/production), [Clerk on Vercel](https://clerk.com/docs/guides/development/deployment/vercel), [Vercel environment variables](https://vercel.com/docs/environment-variables).
+
+## Vercel 404 after a successful build
+
+The initial hosting project had its framework unset (Other). In that mode the Next.js build can succeed while Vercel publishes only static files, leaving `/` and `/coming-soon` at platform 404. The repository now pins `framework: "nextjs"` in `vercel.json`, and the project preset is Next.js. Keep output-directory override off so the Next.js adapter reads `distDir: ".next-store"` from `next.config.ts`. No catch-all HTML rewrite is needed. Set `COMING_SOON=true` and matching Clerk keys before redeploying.
+
+The temporary `https://dropfolio-eosin.vercel.app` test site uses the existing Clerk **development** instance by user choice, with `COMING_SOON=true`. This is separate from the intended `dropfolio.cards` production launch. Replace both Clerk keys with a matching production pair and complete domain DNS/Google setup before collecting real customer registrations.

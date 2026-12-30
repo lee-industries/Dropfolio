@@ -21,3 +21,6 @@ archive/
 # Local Vercel project link and downloaded deployment configuration.
 .vercel/
 .vercel
+
+# macOS folder metadata
+.DS_Store
