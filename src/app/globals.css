@@ -665,3 +665,9 @@ label.check input { width: auto; }
 .signup-with-terms { width: min(440px, 100%); }
 .signup-waiting-consent { opacity: .5; }
 .signup-with-terms .profile-panel { margin-bottom: 18px; }
+
+/* Make the signed-in collector’s current plan distinct from an upgrade action. */
+.club-option-active { border-color: #d6b858; box-shadow: 0 0 0 1px #d6b85844; }
+.club-option-bronze.club-option-active { border-color: #dfb38c; box-shadow: 0 0 0 1px #dfb38c55; }
+.club-plan-status { display: inline-flex; gap: 6px; align-items: center; margin-top: 12px; padding: 4px 9px; border-radius: 20px; border: 1px solid #bda34a66; background: #d7b74b12; color: #ead596; font-size: 11px; font-weight: 650; }
+.club-option-bronze .club-plan-status { color: #efc7a5; border-color: #ac7c4e88; }
