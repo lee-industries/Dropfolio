@@ -1,4 +1,5 @@
 'use server';
+import { isComingSoon } from '@/lib/coming-soon';
 import { verifiedPrimaryEmail } from '@/lib/account-email';
 import { CLUB_TERMS } from '@/content/club-terms';
 import { validateTermsAcceptance } from '@/lib/club-enrollment';
@@ -22,7 +23,7 @@ export async function completeOnboarding(input: unknown): Promise<{ ok: boolean;
     await client.users.updateUser(userId, { firstName: data.firstName, lastName: data.lastName });
     await client.users.updateUserMetadata(userId, {
       publicMetadata: { primary_team: primary, secondary_team: secondary },
-      privateMetadata: { club_terms_signup:{version:CLUB_TERMS.version,accepted_at:new Date().toISOString()}, onboarding_plan: data.plan, onboarding_completed: true, ...(typeof user.privateMetadata.looking_for === 'string' ? {} : { looking_for: data.lookingFor }) },
+      privateMetadata: { club_terms_signup:{version:CLUB_TERMS.version,accepted_at:new Date().toISOString()}, onboarding_plan: isComingSoon() ? 'rookie' : data.plan, onboarding_completed: true, ...(typeof user.privateMetadata.looking_for === 'string' ? {} : { looking_for: data.lookingFor }) },
     });
     revalidatePath('/settings');
     revalidatePath('/onboarding');

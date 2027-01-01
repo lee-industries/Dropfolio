@@ -15,8 +15,9 @@ export default async function OnboardingPage() {
   const user = await (await clerkClient()).users.getUser(userId);
   const email = verifiedPrimaryEmail(user);
   if (!email) return <><SiteHeader /><main className="profile-shell"><OnboardingEmail initialEmail={user.emailAddresses.find(address => address.id === user.primaryEmailAddressId)?.emailAddress ?? user.emailAddresses[0]?.emailAddress ?? ''} /></main><SiteFooter /></>;
-  const completionUrl = isComingSoon() ? '/coming-soon' : '/settings';
+  const comingSoon = isComingSoon();
+  const completionUrl = comingSoon ? '/coming-soon' : '/settings';
   if (hasCompletedOnboarding(user)) redirect(completionUrl);
-  let bronzePriceLabel:string|null=null;try{const price=await bronzePrice();bronzePriceLabel=formatPrice({amount:price.unit_amount!,currency:price.currency});}catch{}
-  return <><SiteHeader /><main className="profile-shell"><ProfileWizard email={email} bronzePriceLabel={bronzePriceLabel} completionUrl={completionUrl} lookingFor={lookingFor(user.privateMetadata)} firstName={user.firstName ?? ''} lastName={user.lastName ?? ''} preferences={resumableTeamPreferences(user.publicMetadata)} /></main><SiteFooter /></>;
+  let bronzePriceLabel:string|null=null;try{if(!comingSoon){const price=await bronzePrice();bronzePriceLabel=formatPrice({amount:price.unit_amount!,currency:price.currency});}}catch{}
+  return <><SiteHeader /><main className="profile-shell"><ProfileWizard comingSoon={comingSoon} email={email} bronzePriceLabel={bronzePriceLabel} completionUrl={completionUrl} lookingFor={lookingFor(user.privateMetadata)} firstName={user.firstName ?? ''} lastName={user.lastName ?? ''} preferences={resumableTeamPreferences(user.publicMetadata)} /></main><SiteFooter /></>;
 }

@@ -662,9 +662,6 @@ label.check input { width: auto; }
 .club-terms-page h2 { margin-top: 28px; font-size: 21px; }
 .club-terms-page p { line-height: 1.8; }
 
-.signup-with-terms { width: min(440px, 100%); }
-.signup-waiting-consent { opacity: .5; }
-.signup-with-terms .profile-panel { margin-bottom: 18px; }
 
 /* Make the signed-in collector’s current plan distinct from an upgrade action. */
 .club-option-active { border-color: #d6b858; box-shadow: 0 0 0 1px #d6b85844; }
