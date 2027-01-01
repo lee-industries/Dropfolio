@@ -1,4 +1,4 @@
-import { MonthlySubscriptionExplainer } from './monthly-subscription-explainer';
+import { MonthlySubscriptionExplainer, type ClubMembershipView } from './monthly-subscription-explainer';
 import Link from 'next/link';
 import promotion from '@/content/promotion-settings.json';
 import { TeamBadge } from './team-badge';
@@ -7,7 +7,7 @@ import type { UserMetadata } from '@/lib/user-preferences';
 import { LAUNCH_DATE } from '@/lib/coming-soon';
 
 type SignupState = 'guest' | 'incomplete' | 'complete';
-export function ComingSoonView({ state, artwork = null, favorites = null }: { state: SignupState; artwork?: string | null; favorites?: UserMetadata | null }) {
+export function ComingSoonView({ state, artwork = null, favorites = null, membership = state === 'guest' ? 'guest' : 'rookie' }: { state: SignupState; membership?: ClubMembershipView; artwork?: string | null; favorites?: UserMetadata | null }) {
   const hasFavorites = Boolean(favorites?.primary_team && favorites?.secondary_team);
   return <main className="launch-page">
     <section className="launch-hero" aria-labelledby="launch-title">
@@ -20,7 +20,7 @@ export function ComingSoonView({ state, artwork = null, favorites = null }: { st
         <span className="launch-art-caption">OFFICIAL LAUNCH · FEBRUARY 1, 2027</span>
       </div>
     </section>
-    <MonthlySubscriptionExplainer />
+    <MonthlySubscriptionExplainer comingSoon membership={membership} />
     <section className="launch-whatnot" aria-labelledby="launch-whatnot-title"><div><p className="eyebrow">Until then, catch the live table</p><h2 id="launch-whatnot-title">Live drops. $1 starts.</h2><p>While you wait for the February 1 launch, join our Whatnot live auctions with starting bids of $1.</p><span className="launch-stream-time">{promotion.streamSchedule}</span></div><div className="launch-auction-cta"><div className="launch-starting-bid"><strong>${promotion.startingBid}</strong><span>AUCTIONS START HERE<small>Starting bids · final prices vary</small></span></div><a className="button" href={promotion.whatnotUrl} target="_blank" rel="noopener noreferrer">Catch us on Whatnot <span aria-hidden="true">↗</span></a></div></section>
     <p className="launch-bottom-note">Football. Basketball. Baseball. Always sports cards.</p>
   </main>;

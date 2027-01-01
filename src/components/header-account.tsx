@@ -10,5 +10,5 @@ export async function HeaderAccount({ comingSoon = false }: { comingSoon?: boole
   const { userId } = await auth();
   if (!userId) return <SiteNavigation comingSoon={comingSoon} preferences={null} />;
   const user = await getSignedInUser(userId);
-  return <SiteNavigation membershipTier={dropMembership(user.privateMetadata).tier} comingSoon={comingSoon} preferences={readPreferences(user.publicMetadata)} complete={hasCompletedOnboarding(user)} avatar={<DropfolioUserButton />} />;
+  return <SiteNavigation membershipTier={dropMembership(user.privateMetadata).tier} comingSoon={comingSoon} preferences={readPreferences(user.publicMetadata)} complete={hasCompletedOnboarding(user)} avatar={<DropfolioUserButton showBilling={!comingSoon} />} />;
 }

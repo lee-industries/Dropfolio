@@ -1,6 +1,6 @@
 import Link from 'next/link';
 export type ClubMembershipView = 'guest' | 'rookie' | 'bronze' | 'attention' | 'unavailable' | 'loading';
-export function MonthlySubscriptionExplainer({ membership = 'guest' }: { membership?: ClubMembershipView }) {
+export function MonthlySubscriptionExplainer({ membership = 'guest', comingSoon = false }: { membership?: ClubMembershipView; comingSoon?: boolean }) {
   const rookieActive = membership === 'rookie' || membership === 'attention';
   const bronzeActive = membership === 'bronze';
   return <section id="collectors-club" className="launch-how" tabIndex={-1} aria-labelledby="collectors-club-title">
@@ -18,7 +18,7 @@ export function MonthlySubscriptionExplainer({ membership = 'guest' }: { members
         <div className="club-option-heading"><h3>Collector’s Club Bronze</h3><span>Monthly subscription</span></div>
         {bronzeActive && <span className="club-plan-status"><span aria-hidden="true">✓</span> Your current plan</span>}
         <p>Three cards selected for your favorite team, mailed each month. Free shipping included.</p>
-        {bronzeActive ? <form action="/api/billing/portal" method="post"><button className="button ghost" type="submit">Manage billing ↗</button></form>
+        {comingSoon ? <button className="button ghost" type="button" disabled>Coming soon</button> : bronzeActive ? <form action="/api/billing/portal" method="post"><button className="button ghost" type="submit">Manage billing ↗</button></form>
           : membership !== 'loading' && <Link className={`button${membership === 'unavailable' ? ' ghost' : ''}`} href="/membership">{membership === 'rookie' ? 'Upgrade to Bronze →' : membership === 'attention' ? 'Resolve billing →' : membership === 'unavailable' ? 'View membership →' : 'Explore Bronze →'}</Link>}
       </article>
     </div>

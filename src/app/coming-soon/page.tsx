@@ -1,3 +1,4 @@
+import { dropMembership } from '@/lib/drop-profile';
 import type { Metadata } from 'next';
 import { auth } from '@clerk/nextjs/server';
 import { redirect } from 'next/navigation';
@@ -19,5 +20,5 @@ export default async function ComingSoonPage() {
   const user = userId ? await getSignedInUser(userId) : null;
   const state = !user ? 'guest' : hasCompletedOnboarding(user) ? 'complete' : 'incomplete';
   const favorites = user ? resumableTeamPreferences(user.publicMetadata) : null;
-  return <><SiteHeader /><ComingSoonView state={state} favorites={favorites} artwork={launchArtwork()} /><SiteFooter /></>;
+  return <><SiteHeader /><ComingSoonView membership={!user ? 'guest' : dropMembership(user.privateMetadata).tier === 'Collector’s Club Bronze' ? 'bronze' : 'rookie'} state={state} favorites={favorites} artwork={launchArtwork()} /><SiteFooter /></>;
 }
