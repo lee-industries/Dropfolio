@@ -11,7 +11,7 @@ export function SingleTile({ card }: { card: CatalogCard }) {
 }
 export function CardTile({ card }: { card: CatalogCard }) {
   if (card.kind === 'single') return <SingleTile card={card} />;
-  return <article className="drop-product-row"><a className={`drop-product-photo ${card.kind === 'collection' ? 'collection-photos' : ''}`} href={`/drops/${card.id}`} aria-label={`View ${card.title}`}>
+  return <article className="drop-product-row"><a data-photo-count={Math.min(card.images.length, 3)} className={`drop-product-photo ${card.kind === 'collection' ? 'collection-photos' : ''}`} href={`/drops/${card.id}`} aria-label={`View ${card.title}`}>
     {card.images.length ? (card.kind === 'collection' ? card.images.slice(0, 3) : card.images.slice(0, 1)).map((image, index) => <img key={`${image}-${index}`} src={image} alt={`${card.title} — photo ${index + 1}`} loading="lazy" />) : <div className="drop-photo-empty">Photo coming soon</div>}
   </a><div className="drop-product-info"><span className="drop-product-label">{card.kind === 'collection' ? (card.cardCount ? `${card.cardCount}-CARD COLLECTION` : 'COLLECTION') : 'SINGLE CARD'}</span><h3><a href={`/drops/${card.id}`}>{card.title}</a></h3><p>{card.description || 'Take a closer look at this card and its details.'}</p><div className="drop-product-purchase"><strong>{formatPrice(card)}</strong><a className="button ghost" href={`/drops/${card.id}`}>{card.kind === 'collection' ? 'View collection' : 'View card'} <span aria-hidden="true">↗</span></a></div></div></article>;
 }

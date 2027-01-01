@@ -52,7 +52,7 @@ test('wizard validates profile and two distinct NFL/NBA choices and rejects toke
 
 import { hasCompletedOnboarding } from '../src/lib/onboarding';
 test('access requires a completed wizard AND two valid distinct saved teams', () => {
-  const valid = { privateMetadata: { onboarding_completed: true }, publicMetadata: { primary_team: 'nba:hou', secondary_team: 'nfl:hou' } };
+  const valid = { primaryEmailAddressId: 'email_1', emailAddresses: [{ id: 'email_1', emailAddress: 'collector@example.com', verification: {status:'verified'} }], privateMetadata: { onboarding_completed: true }, publicMetadata: { primary_team: 'nba:hou', secondary_team: 'nfl:hou' } };
   assert.equal(hasCompletedOnboarding(valid), true);
   assert.equal(hasCompletedOnboarding({ ...valid, privateMetadata: {} }), false);
   assert.equal(hasCompletedOnboarding({ ...valid, privateMetadata: { onboarding_completed: 'true' } }), false);

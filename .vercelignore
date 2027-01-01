@@ -5,9 +5,8 @@ archive/
 .git/
 dropfolio_inventory/
 
-**/dropfolio_nfl_inventory.json
-dropfolio_nfl_inventory/
-dropfolio_nba_inventory/
+**/dropfolio_*_inventory.json
+dropfolio_*_inventory/
 
 # Build locally generated artifacts again on Vercel; never upload local caches.
 node_modules/
@@ -15,3 +14,6 @@ node_modules/
 .next-store/
 .vercel/
 *.tsbuildinfo
+
+# Unified local inventory data and photographs.
+dropfolio_inventory_cards/

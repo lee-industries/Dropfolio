@@ -3,13 +3,13 @@ export function isComingSoon(value = process.env.COMING_SOON) {
   return value?.trim().toLowerCase() === 'true';
 }
 
-const OPEN_ROUTES = ['/coming-soon', '/sign-in', '/sign-up', '/onboarding', '/__clerk'];
+const OPEN_ROUTES = ['/coming-soon', '/sign-in', '/sign-up', '/onboarding', '/membership', '/api/billing', '/__clerk'];
 const ASSET_ROUTES = ['/brand', '/highlights', '/_next'];
 const PUBLIC_FILES = ['/favicon.ico', '/robots.txt', '/sitemap.xml', '/site.webmanifest', '/manifest.webmanifest'];
 const within = (pathname: string, root: string) => pathname === root || pathname.startsWith(`${root}/`);
 
 export function launchRouteDecision(pathname: string, enabled: boolean): 'allow' | 'redirect' | 'unavailable' {
-  if (!enabled) return 'allow';
+  if (!enabled || pathname === '/api/stripe/webhook') return 'allow';
   if (OPEN_ROUTES.some(root => within(pathname, root)) || ASSET_ROUTES.some(root => within(pathname, root)) || PUBLIC_FILES.includes(pathname)) return 'allow';
   if (within(pathname, '/api') || within(pathname, '/trpc')) return 'unavailable';
   return 'redirect';

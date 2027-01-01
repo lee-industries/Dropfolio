@@ -14,9 +14,8 @@ archive/
 # Local inventory data and photographs.
 /dropfolio_inventory/
 
-**/dropfolio_nfl_inventory.json
-/dropfolio_nfl_inventory/
-/dropfolio_nba_inventory/
+**/dropfolio_*_inventory.json
+/dropfolio_*_inventory/
 
 # Local Vercel project link and downloaded deployment configuration.
 .vercel/
@@ -24,3 +23,6 @@ archive/
 
 # macOS folder metadata
 .DS_Store
+
+# Unified local inventory data and photographs.
+/dropfolio_inventory_cards/

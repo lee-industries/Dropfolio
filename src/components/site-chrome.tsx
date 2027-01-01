@@ -12,6 +12,6 @@ export function SiteFooter() {
   const comingSoon = isComingSoon();
   return <footer className="site-footer">
     <div className="footer-brand"><img src="/brand/dropfolio-profile.jpg" width={44} height={44} alt="" loading="lazy" /><div><strong className="brand-wordmark">Dropfolio</strong><span>Sports cards. Made personal.</span><small>© {new Date().getFullYear()} Dropfolio</small></div></div>
-    <nav>{comingSoon ? <a href="https://www.whatnot.com/user/dropfolio" target="_blank" rel="noopener noreferrer">Whatnot ↗</a> : <><a href="/blog">Blog</a><a href="/drops">Drops</a></>}</nav>
+    <nav>{comingSoon ? <a href="https://www.whatnot.com/user/dropfolio" target="_blank" rel="noopener noreferrer">Whatnot ↗</a> : <a href="/drops">View drops</a>}</nav>
   </footer>;
 }

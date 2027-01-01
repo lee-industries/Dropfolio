@@ -1,4 +1,5 @@
 'use server';
+import { verifiedPrimaryEmail } from '@/lib/account-email';
 import { auth, clerkClient } from '@clerk/nextjs/server';
 import { revalidatePath } from 'next/cache';
 import { onboardingState, validateOnboarding, hasCompletedOnboarding, resumableTeamPreferences } from '@/lib/onboarding';
@@ -9,6 +10,7 @@ export async function completeOnboarding(input: unknown): Promise<{ ok: boolean;
   try {
     const client = await clerkClient();
     const user = await client.users.getUser(userId);
+    if (!verifiedPrimaryEmail(user)) return { ok: false, error: 'Add and verify your primary email before finishing setup. Refresh onboarding to continue.' };
     const state = onboardingState(user.privateMetadata);
     if (hasCompletedOnboarding(user)) return { ok: true };
     const existing = resumableTeamPreferences(user.publicMetadata);
@@ -19,7 +21,7 @@ export async function completeOnboarding(input: unknown): Promise<{ ok: boolean;
     await client.users.updateUser(userId, { firstName: data.firstName, lastName: data.lastName });
     await client.users.updateUserMetadata(userId, {
       publicMetadata: { primary_team: primary, secondary_team: secondary },
-      privateMetadata: { onboarding_completed: true, bandwagon_tokens: state.tokens, ...(typeof user.privateMetadata.looking_for === 'string' ? {} : { looking_for: data.lookingFor }) },
+      privateMetadata: { onboarding_plan: data.plan, onboarding_completed: true, bandwagon_tokens: state.tokens, ...(typeof user.privateMetadata.looking_for === 'string' ? {} : { looking_for: data.lookingFor }) },
     });
     revalidatePath('/settings');
     revalidatePath('/onboarding');

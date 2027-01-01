@@ -130,7 +130,7 @@ The supervisor contains no admin credentials or management routes. In fresh clon
 
 ## Compact tier bar
 
-Drops now shows a compact bronze membership bar with the user’s primary/secondary team logos on the left, centered Rookie tier name, and a Tier details link on the right. Team logos use ESPN CDN URLs with abbreviation fallbacks if unavailable. Tier details and the drops-received count are available in Settings; Looking for remains saved/editable there. Local inventory now reads dropfolio_nfl_inventory.json and remains excluded from Git/Vercel.
+Drops now shows a compact bronze membership bar with the user’s primary/secondary team logos on the left, centered Rookie tier name, and a Tier details link on the right. Team logos use ESPN CDN URLs with abbreviation fallbacks if unavailable. Tier details and the drops-received count are available in Settings; Looking for remains saved/editable there. Local inventory reads `dropfolio_inventory_cards/nfl/inventory.json` and `dropfolio_inventory_cards/nba/inventory.json`; each sport’s image paths stay relative to its subfolder. The unified inventory root remains excluded from Git/Vercel.
 
 
 ## Monthly and Whatnot highlights

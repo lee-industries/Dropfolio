@@ -1,4 +1,38 @@
 {
-  "monthly": null,
-  "whatnot": null
+  "monthly": {
+    "title": "January Monthly Drop",
+    "eyebrow": "January 2027 · Monthly release",
+    "tagline": "Three cards. Two legends.",
+    "description": "Three Manning cards, led by Eli’s game-worn jersey, numbered 48/210.",
+    "image": {
+      "src": "/highlights/dropfolio-manning-release.jpg",
+      "alt": "The Manning Release: Peyton Manning 1999 Topps Record Numbers, Eli Manning 2011 Timeless Treasures game-worn jersey 48/210, and Peyton Manning 2017 Absolute."
+    },
+    "cards": [
+      "Peyton Manning · 1999 Topps Record Numbers",
+      "Eli Manning · 2011 Timeless Treasures · Game-worn jersey · 48/210",
+      "Peyton Manning · 2017 Panini Absolute"
+    ],
+    "game": {
+      "label": "Oct 3, 2010",
+      "result": "Giants 17 · Bears 3",
+      "summary": "Eli completed 18 of 30 passes for 195 yards, while the Giants defense recorded 10 sacks in the Sunday-night win.",
+      "source": {
+        "href": "https://www.giants.com/news/notes-stats-anecdotes-5115884",
+        "label": "Read the Giants game notes"
+      }
+    },
+    "monthlyOffer": {
+      "productId": "prod_Vulv7rY6HO2tWh",
+      "paymentLinkId": "plink_1UswdKFbWecGDNdYI4D2o4RN"
+    }
+  },
+  "whatnot": {
+    "title": "Live cards. $1 starts.",
+    "description": "Sports-card auctions on Whatnot, Tuesdays at 8 PM Central.",
+    "image": {
+      "src": "/highlights/whatnot-card-showcase.png",
+      "alt": "Football and basketball cards displayed in protective cases under gold and blue lighting."
+    }
+  }
 }

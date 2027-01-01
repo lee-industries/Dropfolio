@@ -1,0 +1,41 @@
+# Collector’s Club billing
+
+Rookie is free. Bronze uses Stripe product `prod_VtKNGS57Ckamdd`, recurring price `price_1UsueKFbWecGDNdYVOEWpPhR` ($7.99 USD/month at setup). UI prices are read from Stripe. There is no charge to create a Rookie account.
+
+## Customer flow
+
+Onboarding collects the profile and two favorite teams, then offers Rookie or Bronze. Saving completes the profile; choosing Bronze opens `/membership`, which displays the recurring price and requires a separate Subscribe action. Abandoning or canceling payment leaves the account Rookie. Existing users can upgrade from Settings → Upgrade to Bronze.
+
+Checkout uses the signed-in Clerk user, a server-selected price, and a Stripe customer linked by Clerk user ID. It collects a US shipping address without adding a shipping fee. Customer IDs, prices, or membership statuses are never accepted from form fields. Pending checkout sessions are reused and creation uses Stripe idempotency keys. Existing active subscriptions cannot be purchased again; delinquent/incomplete subscriptions are directed to billing management.
+
+`/membership/success` verifies session ownership, customer ownership, payment completion, and the current Stripe subscription. Merely visiting a success URL never grants membership. The confirmation can be retried while payment is pending. Signed webhooks and the membership/settings pages reconcile the current Stripe subscriptions, so a missed return redirect does not prevent activation.
+
+## Data ownership
+
+Stripe owns customers, subscriptions, payments, invoices, and shipping addresses. Clerk private metadata holds:
+
+- `stripe_customer_id`
+- `stripe_subscription_id`
+- `stripe_subscription_status`
+- `membership_tier` (`rookie` or `bronze`)
+- `onboarding_plan` (chosen intent only; never grants access)
+
+Public metadata still holds only the custom team preferences `primary_team` and `secondary_team`. Profile details, token counts, and preferences are preserved during billing updates. Membership display is Bronze only for the owned configured subscription in `active` status. Failed/past-due/unpaid/incomplete/paused/canceled subscriptions resolve to Rookie; cancellation scheduled at period end remains active until Stripe ends the subscription. Shipment creation, stock reservation, and received-drop counts are not automated by billing.
+
+## Production configuration
+
+Created and configured in live Stripe:
+
+- Webhook: `we_1UsxHVFbWecGDNdYT4ivTolb`
+- URL: `https://www.dropfolio.cards/api/stripe/webhook` (canonical domain; apex redirects)
+- Billing portal: `bpc_1UsxHWFbWecGDNdYKT9zA6kv` (payment updates, invoice history, cancellation at period end)
+
+`STRIPE_BRONZE_PRICE_ID`, `STRIPE_WEBHOOK_SECRET`, and `STRIPE_BILLING_PORTAL_CONFIG_ID` are saved in ignored `.env.local` and Vercel Production. Secret values are not in this document or source control. `STRIPE_SECRET_KEY` must use the same live account. Deploy the new code before using the flow: the current deployment has no webhook handler yet. No deployment or customer purchase was performed during implementation.
+
+Events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid`, `invoice.payment_failed`. The handler verifies the raw body using Stripe’s SDK and returns a failure response if reconciliation fails, allowing retries. Duplicate or out-of-order events trigger a fresh Stripe lookup instead of directly applying the event’s older subscription state. Account pages also reconcile current status.
+
+Billing and confirmation routes remain available during `COMING_SOON=true`; membership and billing actions require a signed-in, onboarded user. The webhook is public and signature-protected. Local admin and inventory tooling remain excluded from deployment.
+
+## Verification
+
+Unit tests use mocked Stripe/Clerk clients and cover account ownership, price matching, pending/failed/canceled status, repeated checkout, customer association, forged success URLs, signature verification, and launch routing. The desktop promotions were checked in Chrome for equal heights; mobile retains stacked cards. Type checking and production build pass. No real customer account or paid subscription was created. Before accepting customers, deploy and complete a test-mode end-to-end subscription, webhook, and cancellation check using a test price/key and a separate webhook signing secret; do not use test cards with live keys.

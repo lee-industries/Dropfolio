@@ -10,6 +10,6 @@ export function validateLookingFor(input: unknown) {
 }
 // Subscription and fulfillment adapters will replace these defaults when connected.
 // Neither tier nor received count can be changed through profile forms.
-export function dropMembership() {
-  return { tier: 'Rookie' as const, dropsReceived: 0 };
+export function dropMembership(metadata: Record<string, unknown> = {}) {
+  return { tier: metadata.membership_tier === 'bronze' && metadata.stripe_subscription_status === 'active' ? 'Collector’s Club Bronze' : 'Rookie', dropsReceived: 0 };
 }
