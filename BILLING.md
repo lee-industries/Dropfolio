@@ -2,6 +2,14 @@
 
 Rookie is free. Bronze uses Stripe product `prod_VtKNGS57Ckamdd`, recurring price `price_1UsueKFbWecGDNdYVOEWpPhR` ($7.99 USD/month at setup). UI prices are read from Stripe. There is no charge to create a Rookie account.
 
+## One-time product shipping
+
+Singles, collections, and the monthly drop use the existing Stripe **Flat Rate** shipping rate (`shr_1Ut8tZFbWecGDNdYyvPK63RM`, $5.00 USD at setup). Checkout collects a US shipping address and adds the rate to the product price. This also applies to separate product purchases made by Bronze members; recurring Bronze subscription checkout continues to include shipping without an added fee.
+
+The default rate ID is in `src/content/checkout-settings.json`. `STRIPE_PRODUCT_SHIPPING_RATE_ID` can override it, including when using a separate test-mode rate with test keys. The rate must be active and match the product currency; otherwise checkout stops before creating a session. Secrets remain in environment variables.
+
+Monthly offers retain their capped Payment Links and one-purchase limits. Available links must include exactly the configured shipping rate before the site offers them for purchase. The local admin monthly-offer flow adds that rate to new links and updates shipping on reused links without reactivating them or resetting their purchase limits. Changing the configured rate also requires updating existing Payment Links in Stripe.
+
 ## Customer flow
 
 Onboarding collects the profile and two favorite teams, then offers Rookie or Bronze. Saving completes the profile; choosing Bronze opens `/membership`, which displays the recurring price and requires a separate Subscribe action. Abandoning or canceling payment leaves the account Rookie. Existing users can upgrade from Settings → Upgrade to Bronze.

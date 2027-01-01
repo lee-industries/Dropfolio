@@ -25,6 +25,7 @@ export function HighlightsView({ monthly, weekly, offer }: { monthly: Highlight;
             {offer.amount != null && offer.currency && <strong>{formatPrice({ amount: offer.amount, currency: offer.currency })}</strong>}
             {offer.state === 'available' ? <a className="button" href="/monthly/buy">Buy this drop <span aria-hidden="true">↗</span></a> : <span className="promotion-disabled" role="status">{sold ? 'Out of stock' : offer.state === 'coming_soon' ? 'Coming soon' : 'Temporarily unavailable'}</span>}
           </div>
+          {offer.state === 'available' && <p className="promotion-fine">Flat-rate shipping added at checkout.</p>}
         </div>
       </div>
     </article>

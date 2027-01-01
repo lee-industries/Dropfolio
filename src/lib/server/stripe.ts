@@ -1,3 +1,4 @@
+import { createProductCheckout, productShippingOptions, linkHasProductShipping } from '../product-checkout';
 import { monthlyHighlight } from '@/content/highlights';
 import { monthlyOfferFromStripe, type MonthlyOffer } from '@/lib/monthly-offer';
 import 'server-only';
@@ -47,14 +48,7 @@ export async function createCheckout(card: CatalogCard, origin: string) {
     return offer.url;
   }
   if (!card.priceId) throw new Error('Missing price');
-  const session = await stripe().checkout.sessions.create({
-    mode: 'payment', line_items: [{ price: card.priceId, quantity: 1 }],
-    shipping_address_collection: { allowed_countries: ['US'] },
-    success_url: `${origin}/drops?checkout=complete`, cancel_url: `${origin}/drops/${card.id}`,
-    metadata: { productId: card.id },
-  });
-  if (!session.url) throw new Error('Missing checkout URL');
-  return session.url;
+  return createProductCheckout(stripe(),card.priceId,card.id,card.currency,origin);
 }
 
 
@@ -63,7 +57,12 @@ export const getProductOffer = cache(async (productId: string, paymentLinkId: st
     const client = stripe();
     const [link, items] = await Promise.all([client.paymentLinks.retrieve(paymentLinkId), client.paymentLinks.listLineItems(paymentLinkId, { limit: 2, expand: ['data.price.product'] })]);
     if (items.has_more) return { state: 'unavailable' };
-    return monthlyOfferFromStripe(link, items.data, productId);
+    const offer=monthlyOfferFromStripe(link, items.data, productId);
+    if(offer.state==='available'){
+      await productShippingOptions(client,offer.currency!);
+      if(!linkHasProductShipping(link))return {state:'unavailable'};
+    }
+    return offer;
   } catch (error) {
     console.error('Monthly offer availability could not be checked', error instanceof Error ? error.name : 'Error');
     return { state: 'unavailable' };
