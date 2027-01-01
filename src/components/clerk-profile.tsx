@@ -15,7 +15,7 @@ function DropfolioProfile() {
   useEffect(() => { void user?.reload().catch(() => undefined); }, [userId]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!isLoaded || !user) return <p>Loading your profile…</p>;
   const preferences = readPreferences(user.publicMetadata);
-  return <section><h2>Dropfolio profile</h2><p>Your saved team preferences.</p><dl className="profile-data"><dt>Primary team</dt><dd>{teamName(preferences.primary_team)}</dd><dt>Secondary team</dt><dd>{teamName(preferences.secondary_team)}</dd></dl><p className="fine">Team changes will require bandwagon tokens when team jumping becomes available.</p><a className="button ghost" href="/settings">Open profile & settings</a><h3>Subscription & billing</h3><form action="/api/billing/portal" method="post"><button className="button ghost" type="submit">Manage billing on Stripe ↗</button></form><SupportContact /></section>;
+  return <section><h2>Dropfolio profile</h2><p>Your saved team preferences.</p><dl className="profile-data"><dt>Primary team</dt><dd>{teamName(preferences.primary_team)}</dd><dt>Secondary team</dt><dd>{teamName(preferences.secondary_team)}</dd></dl><a className="button ghost" href="/settings">Open profile & settings</a><h3>Subscription & billing</h3><form action="/api/billing/portal" method="post"><button className="button ghost" type="submit">Manage billing on Stripe ↗</button></form><SupportContact /></section>;
 }
 export function DropfolioUserButton() {
   const portalForm = useRef<HTMLFormElement>(null);

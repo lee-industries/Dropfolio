@@ -6,14 +6,17 @@ import { validateTeamChoices } from '@/lib/onboarding';
 
 export async function savePrelaunchTeams(input: unknown): Promise<{ ok: boolean; error?: string }> {
   const { userId } = await auth.protect();
-  if (!isComingSoon()) return { ok: false, error: 'Prelaunch team editing has closed. Team changes will require bandwagon tokens when available.' };
+  if (!isComingSoon()) return { ok: false, error: 'Team editing is not available here. Confirm your teams when joining Collector’s Club.' };
   let teams;
   try { teams = validateTeamChoices(input); }
   catch (error) { return { ok: false, error: (error as Error).message }; }
   try {
+    const client = await clerkClient();
+    const user = await client.users.getUser(userId);
+    if (user.privateMetadata.bronze_teams_locked === true) return { ok: false, error: 'Your Collector’s Club teams are already confirmed.' };
     // Merge only the two favorite fields. Never change onboarding completion,
-    // profile details, suggestion counts, or the user's bandwagon token balance.
-    await (await clerkClient()).users.updateUserMetadata(userId, { publicMetadata: teams });
+    // profile details or unrelated saved preferences.
+    await client.users.updateUserMetadata(userId, { publicMetadata: teams });
     revalidatePath('/coming-soon');
     revalidatePath('/onboarding');
     revalidatePath('/settings');

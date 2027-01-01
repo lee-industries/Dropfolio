@@ -4,13 +4,12 @@ import { TEAMS } from './teams';
 export function onboardingState(metadata: Record<string, unknown>) {
   return {
     complete: metadata.onboarding_completed === true,
-    tokens: typeof metadata.bandwagon_tokens === 'number' && Number.isSafeInteger(metadata.bandwagon_tokens) && metadata.bandwagon_tokens >= 0 ? metadata.bandwagon_tokens : 1,
   };
 }
 export function validateOnboarding(input: unknown) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('Provide your profile and teams.');
   const data = input as Record<string, unknown>;
-  if (Object.keys(data).some(key => !['firstName', 'lastName', 'primary_team', 'secondary_team', 'lookingFor', 'plan'].includes(key))) throw new Error('Unexpected profile field.');
+  if (Object.keys(data).some(key => !['firstName', 'lastName', 'primary_team', 'secondary_team', 'lookingFor', 'plan', 'termsAccepted', 'termsVersion'].includes(key))) throw new Error('Unexpected profile field.');
   if (typeof data.firstName !== 'string' || !data.firstName.trim() || data.firstName.trim().length > 80) throw new Error('Enter a first name of 1–80 characters.');
   if (typeof data.lastName !== 'string' || data.lastName.trim().length > 80) throw new Error('Last name must be 80 characters or fewer.');
   for (const key of ['primary_team', 'secondary_team']) {
@@ -18,7 +17,7 @@ export function validateOnboarding(input: unknown) {
   }
   if (data.primary_team === data.secondary_team) throw new Error('Choose two different teams.');
   if (data.plan !== undefined && data.plan !== 'rookie' && data.plan !== 'bronze') throw new Error('Choose Rookie or Bronze.');
-  return { plan: data.plan === 'bronze' ? 'bronze' : 'rookie', lookingFor: validateLookingFor(data.lookingFor ?? ''), firstName: data.firstName.trim(), lastName: data.lastName.trim(), primary_team: data.primary_team as string, secondary_team: data.secondary_team as string };
+  return { termsAccepted:data.termsAccepted,termsVersion:data.termsVersion,plan: data.plan === 'bronze' ? 'bronze' : 'rookie', lookingFor: validateLookingFor(data.lookingFor ?? ''), firstName: data.firstName.trim(), lastName: data.lastName.trim(), primary_team: data.primary_team as string, secondary_team: data.secondary_team as string };
 }
 
 export function hasCompletedOnboarding(user: EmailAccount & { publicMetadata: Record<string, unknown>; privateMetadata: Record<string, unknown> }) {

@@ -39,10 +39,11 @@ test('picker filters by sport and searches city, nickname and abbreviation', () 
   assert.equal(filterTeams('nba', 'not-a-team').length, 0);
   assert.equal(filterTeams('all', ' ').length, 62);
 });
-test('starter token defaults to one and never replenishes zero or resets existing balances', () => {
-  assert.deepEqual(onboardingState({}), { complete: false, tokens: 1 });
-  assert.deepEqual(onboardingState({ onboarding_completed: true, bandwagon_tokens: 0 }), { complete: true, tokens: 0 });
-  assert.equal(onboardingState({ bandwagon_tokens: 3 }).tokens, 3);
+test('onboarding state no longer initializes or consumes legacy token data', () => {
+  assert.deepEqual(onboardingState({}), { complete: false });
+  const legacy = { onboarding_completed: true, bandwagon_tokens: 0 };
+  assert.deepEqual(onboardingState(legacy), { complete: true });
+  assert.equal(legacy.bandwagon_tokens, 0);
 });
 test('wizard validates profile and two distinct NFL/NBA choices and rejects token injection', () => {
   const data = { firstName: ' Dillon ', lastName: '', primary_team: 'nba:hou', secondary_team: 'nfl:hou' };

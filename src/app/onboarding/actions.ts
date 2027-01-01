@@ -1,17 +1,18 @@
 'use server';
 import { verifiedPrimaryEmail } from '@/lib/account-email';
+import { CLUB_TERMS } from '@/content/club-terms';
+import { validateTermsAcceptance } from '@/lib/club-enrollment';
 import { auth, clerkClient } from '@clerk/nextjs/server';
 import { revalidatePath } from 'next/cache';
-import { onboardingState, validateOnboarding, hasCompletedOnboarding, resumableTeamPreferences } from '@/lib/onboarding';
+import { validateOnboarding, hasCompletedOnboarding, resumableTeamPreferences } from '@/lib/onboarding';
 export async function completeOnboarding(input: unknown): Promise<{ ok: boolean; error?: string }> {
   const { userId } = await auth.protect();
   let data;
-  try { data = validateOnboarding(input); } catch (error) { return { ok: false, error: (error as Error).message }; }
+  try { data = validateOnboarding(input);validateTermsAcceptance(data);if(!CLUB_TERMS.published)throw Error('Terms are not published yet.'); } catch (error) { return { ok: false, error: (error as Error).message }; }
   try {
     const client = await clerkClient();
     const user = await client.users.getUser(userId);
     if (!verifiedPrimaryEmail(user)) return { ok: false, error: 'Add and verify your primary email before finishing setup. Refresh onboarding to continue.' };
-    const state = onboardingState(user.privateMetadata);
     if (hasCompletedOnboarding(user)) return { ok: true };
     const existing = resumableTeamPreferences(user.publicMetadata);
     // Returning users' saved choices are authoritative during initialization.
@@ -21,7 +22,7 @@ export async function completeOnboarding(input: unknown): Promise<{ ok: boolean;
     await client.users.updateUser(userId, { firstName: data.firstName, lastName: data.lastName });
     await client.users.updateUserMetadata(userId, {
       publicMetadata: { primary_team: primary, secondary_team: secondary },
-      privateMetadata: { onboarding_plan: data.plan, onboarding_completed: true, bandwagon_tokens: state.tokens, ...(typeof user.privateMetadata.looking_for === 'string' ? {} : { looking_for: data.lookingFor }) },
+      privateMetadata: { club_terms_signup:{version:CLUB_TERMS.version,accepted_at:new Date().toISOString()}, onboarding_plan: data.plan, onboarding_completed: true, ...(typeof user.privateMetadata.looking_for === 'string' ? {} : { looking_for: data.lookingFor }) },
     });
     revalidatePath('/settings');
     revalidatePath('/onboarding');

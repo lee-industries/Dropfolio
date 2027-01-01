@@ -1,4 +1,6 @@
 'use client';
+import { CLUB_TERMS } from '@/content/club-terms';
+import { ClubTermsCheckbox } from './club-terms-checkbox';
 import { LOOKING_FOR_LIMIT } from '@/lib/drop-profile';
 import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -8,8 +10,9 @@ import { completeOnboarding } from '@/app/onboarding/actions';
 import { filterTeams, teamName, type Sport } from '@/lib/teams';
 import type { UserMetadata } from '@/lib/user-preferences';
 
-export function ProfileWizard({ firstName, lastName, preferences, tokens, lookingFor, completionUrl = '/settings', editTeams = false, bronzePriceLabel = null, email = '' }: { firstName: string; lastName: string; preferences: UserMetadata; tokens: number; lookingFor: string; completionUrl?: '/settings' | '/coming-soon'; editTeams?: boolean; bronzePriceLabel?: string | null; email?: string }) {
+export function ProfileWizard({ firstName, lastName, preferences, lookingFor, completionUrl = '/settings', editTeams = false, bronzePriceLabel = null, email = '' }: { firstName: string; lastName: string; preferences: UserMetadata; lookingFor: string; completionUrl?: '/settings' | '/coming-soon'; editTeams?: boolean; bronzePriceLabel?: string | null; email?: string }) {
   const router = useRouter();
+  const [acceptedTerms,setAcceptedTerms]=useState(false);
   const [plan, setPlan] = useState<'rookie' | 'bronze'>('rookie');
   const [step, setStep] = useState(editTeams ? 1 : 0);
   const [note, setNote] = useState(lookingFor);
@@ -25,13 +28,12 @@ export function ProfileWizard({ firstName, lastName, preferences, tokens, lookin
   const heading = useRef<HTMLHeadingElement>(null);
   const results = filterTeams(sport, search);
   const ready = Boolean(primary && secondary && primary !== secondary);
-  const prelaunch = completionUrl === '/coming-soon';
   const locked = !editTeams && (slot === 'primary' ? !!preferences.primary_team : !!preferences.secondary_team);
   function go(next: number) { setError(''); setStep(next); setTimeout(() => heading.current?.focus(), 0); }
   async function finish() {
     setBusy(true); setError('');
     try {
-      const result = editTeams ? await savePrelaunchTeams({ primary_team: primary, secondary_team: secondary }) : await completeOnboarding({ firstName: first, lastName: last, lookingFor: note, primary_team: primary, secondary_team: secondary, plan });
+      const result = editTeams ? await savePrelaunchTeams({ primary_team: primary, secondary_team: secondary }) : await completeOnboarding({ firstName: first, lastName: last, lookingFor: note, primary_team: primary, secondary_team: secondary, plan,termsAccepted:acceptedTerms,termsVersion:CLUB_TERMS.version });
       if (!result.ok) { setError(result.error ?? 'Please try again.'); return; }
       router.replace(!editTeams && plan === 'bronze' ? '/membership?from=onboarding' : completionUrl); router.refresh();
     } catch { setError('Connection interrupted. Please try saving again.'); }
@@ -57,11 +59,11 @@ export function ProfileWizard({ firstName, lastName, preferences, tokens, lookin
         })}</div>
         {!results.length && <p className="empty">No matches. Try a city, nickname, or abbreviation, or clear the filters.</p>}
       </section>
-      {prelaunch ? <p className="fine">You can update your teams before launch without using tokens. After launch, team changes will require bandwagon tokens when available.</p> : <p className="fine">Your team choices lock when you finish. You start with {tokens} bandwagon {tokens === 1 ? 'token' : 'tokens'} for a future switch. Team jumping is coming later.</p>}
+
       <div className="wizard-actions">{editTeams ? <><Link className="button ghost" href="/coming-soon">Cancel</Link><button className="button" disabled={busy || !ready} onClick={() => void finish()}>{busy ? 'Saving…' : 'Save favorite teams'}</button></> : <><button className="button ghost" onClick={() => go(0)}>← Back</button><button className="button" disabled={!ready} onClick={() => go(2)}>Review profile →</button></>}</div>
     </>}
-    {step === 2 && <section className="profile-panel"><p className="muted">Check your details before locking in your teams.</p><dl className="profile-data"><dt>Name</dt><dd>{first} {last}</dd><dt>Email</dt><dd>{email}</dd><dt>Looking for</dt><dd>{note || 'Not set yet'}</dd><dt>Primary team</dt><dd>{teamName(primary)}</dd><dt>Secondary team</dt><dd>{teamName(secondary)}</dd></dl><p className="notice warn">{prelaunch ? 'You can edit your teams before launch. After launch, team changes will require bandwagon tokens when available.' : 'Once confirmed, your teams can only be changed in the future using bandwagon tokens.'}</p><div className="wizard-actions"><button className="button ghost" disabled={busy} onClick={() => go(1)}>← Edit teams</button><button className="button" disabled={busy || !ready} onClick={() => go(3)}>Choose membership →</button></div></section>}
-    {step === 3 && <section className="profile-panel"><p>Start with a free Rookie account, or continue to Collector’s Club Bronze checkout.</p><div className="club-options"><label className="club-option"><input type="radio" name="membership" checked={plan === 'rookie'} onChange={() => setPlan('rookie')} /><strong>Rookie · Free</strong><span>Save your teams and explore the drops.</span></label><label className="club-option club-option-bronze"><input type="radio" name="membership" disabled={!bronzePriceLabel} checked={plan === 'bronze'} onChange={() => setPlan('bronze')} /><strong>Collector’s Club Bronze</strong><span>Three team-focused cards monthly. Free shipping. {bronzePriceLabel ? `${bronzePriceLabel} per month.` : 'Bronze is temporarily unavailable.'}</span></label></div><p className="fine">Bronze activates only after successful Stripe confirmation. Canceling checkout leaves you on Rookie.</p><div className="wizard-actions"><button className="button ghost" disabled={busy} onClick={() => go(2)}>← Review profile</button><button className="button" disabled={busy || !ready} onClick={() => void finish()}>{busy ? 'Saving…' : plan === 'bronze' ? 'Save & continue to Bronze' : 'Finish with Rookie'}</button></div></section>}
+    {step === 2 && <section className="profile-panel"><p className="muted">Review your profile and team preferences.</p><dl className="profile-data"><dt>Name</dt><dd>{first} {last}</dd><dt>Email</dt><dd>{email}</dd><dt>Looking for</dt><dd>{note || 'Not set yet'}</dd><dt>Primary team</dt><dd>{teamName(primary)}</dd><dt>Secondary team</dt><dd>{teamName(secondary)}</dd></dl><p className="notice warn">You can review your team selections once more when joining Collector’s Club.</p><div className="wizard-actions"><button className="button ghost" disabled={busy} onClick={() => go(1)}>← Edit teams</button><button className="button" disabled={busy || !ready} onClick={() => go(3)}>Choose membership →</button></div></section>}
+    {step === 3 && <section className="profile-panel"><p>Start with a free Rookie account, or continue to Collector’s Club Bronze checkout.</p><div className="club-options"><label className="club-option"><input type="radio" name="membership" checked={plan === 'rookie'} onChange={() => setPlan('rookie')} /><strong>Rookie · Free</strong><span>Save your teams and explore the drops.</span></label><label className="club-option club-option-bronze"><input type="radio" name="membership" disabled={!bronzePriceLabel} checked={plan === 'bronze'} onChange={() => setPlan('bronze')} /><strong>Collector’s Club Bronze</strong><span>Three team-focused cards monthly. Free shipping. {bronzePriceLabel ? `${bronzePriceLabel} per month.` : 'Bronze is temporarily unavailable.'}</span></label></div><ClubTermsCheckbox checked={acceptedTerms} onChange={setAcceptedTerms}/><p className="fine">Bronze activates only after successful Stripe confirmation. Canceling checkout leaves you on Rookie.</p><div className="wizard-actions"><button className="button ghost" disabled={busy} onClick={() => go(2)}>← Review profile</button><button className="button" disabled={busy || !ready || !acceptedTerms || !CLUB_TERMS.published} onClick={() => void finish()}>{busy ? 'Saving…' : plan === 'bronze' ? 'Save & continue to Bronze' : 'Finish with Rookie'}</button></div></section>}
     {error && <p role="alert" className="notice error">{error}</p>}
   </>;
 }

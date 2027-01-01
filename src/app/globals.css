@@ -295,7 +295,6 @@ label.check input { width: auto; }
 .profile-data { display: grid; grid-template-columns: 150px 1fr; gap: 16px; margin: 24px 0; }
 .profile-data dt { color: var(--muted); }
 .profile-data dd { margin: 0; overflow-wrap: anywhere; }
-.token-panel { border-color: #6b5a2c; }
 @media (max-width: 600px) { .wizard-steps { gap: 8px; font-size: 11px; } .team-results { grid-template-columns: 1fr; } .profile-panel { padding: 16px; } .team-selections { top: 90px; } .selection-slot { padding: 12px; font-size: 13px; } .profile-data { grid-template-columns: 1fr; gap: 6px; } .profile-data dd { margin-bottom: 14px; } }
 
 /* Compact bronze membership bar */
@@ -656,3 +655,13 @@ label.check input { width: auto; }
 .site-footer nav a, .support-contact a { overflow-wrap: anywhere; text-underline-offset: 3px; }
 .support-contact { line-height: 1.7; }
 @media (max-width: 600px) { .site-footer { flex-direction: column; gap: 22px; } .site-footer nav { align-items: flex-start; } }
+
+.club-terms-consent { display: grid; grid-template-columns: 20px minmax(0,1fr); align-items: start; gap: 10px; margin: 22px 0; font-size: 14px; line-height: 1.7; }
+.club-terms-consent input[type=checkbox] { width: 18px; height: 18px; margin-top: 4px; accent-color: var(--gold); }
+.club-terms-consent a { text-underline-offset: 3px; }
+.club-terms-page h2 { margin-top: 28px; font-size: 21px; }
+.club-terms-page p { line-height: 1.8; }
+
+.signup-with-terms { width: min(440px, 100%); }
+.signup-waiting-consent { opacity: .5; }
+.signup-with-terms .profile-panel { margin-bottom: 18px; }
