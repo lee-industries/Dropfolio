@@ -76,3 +76,12 @@ test('prelaunch favorites accept only two distinct NFL/NBA IDs without token or 
   assert.deepEqual(validateTeamChoices(choices), choices);
   for (const input of [null, [], {}, { ...choices, primary_team: 'mlb:hou' }, { ...choices, secondary_team: 'nba:hou' }, { ...choices, primary_team: null }, { ...choices, bandwagon_tokens: 99 }, { ...choices, onboarding_completed: true }, { ...choices, userId: 'another-user' }]) assert.throws(() => validateTeamChoices(input));
 });
+
+ test('collector usernames are optional and validated without accepting identity or email changes', () => {
+ const data={firstName:'Collector',lastName:'',primary_team:'nba:hou',secondary_team:'nfl:hou'};
+ assert.equal(validateOnboarding(data).username,undefined);
+ assert.equal(validateOnboarding({...data,username:' card_fan23 '}).username,'card_fan23');
+ assert.equal(validateOnboarding({...data,username:''}).username,'');
+ for(const username of ['ab','x'.repeat(31),'has spaces','<script>',12,null]) assert.throws(()=>validateOnboarding({...data,username}));
+ assert.throws(()=>validateOnboarding({...data,email:'other@example.com'}));
+ });

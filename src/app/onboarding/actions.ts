@@ -23,7 +23,7 @@ export async function completeOnboarding(input: unknown): Promise<{ ok: boolean;
     await client.users.updateUser(userId, { firstName: data.firstName, lastName: data.lastName });
     await client.users.updateUserMetadata(userId, {
       publicMetadata: { primary_team: primary, secondary_team: secondary },
-      privateMetadata: { club_terms_signup:{version:CLUB_TERMS.version,accepted_at:new Date().toISOString()}, onboarding_plan: isComingSoon() ? 'rookie' : data.plan, onboarding_completed: true, ...(typeof user.privateMetadata.looking_for === 'string' ? {} : { looking_for: data.lookingFor }) },
+      privateMetadata: { ...(data.username === undefined ? {} : {collector_username:data.username}), club_terms_signup:{version:CLUB_TERMS.version,accepted_at:new Date().toISOString()}, onboarding_plan: isComingSoon() ? 'rookie' : data.plan, onboarding_completed: true, looking_for: data.lookingFor },
     });
     revalidatePath('/settings');
     revalidatePath('/onboarding');

@@ -19,5 +19,5 @@ export default async function OnboardingPage() {
   const completionUrl = comingSoon ? '/coming-soon' : '/settings';
   if (hasCompletedOnboarding(user)) redirect(completionUrl);
   let bronzePriceLabel:string|null=null;try{if(!comingSoon){const price=await bronzePrice();bronzePriceLabel=formatPrice({amount:price.unit_amount!,currency:price.currency});}}catch{}
-  return <><SiteHeader /><main className="profile-shell"><ProfileWizard comingSoon={comingSoon} email={email} bronzePriceLabel={bronzePriceLabel} completionUrl={completionUrl} lookingFor={lookingFor(user.privateMetadata)} firstName={user.firstName ?? ''} lastName={user.lastName ?? ''} preferences={resumableTeamPreferences(user.publicMetadata)} /></main><SiteFooter /></>;
+  return <><SiteHeader /><main className="profile-shell"><ProfileWizard username={typeof user.privateMetadata.collector_username === 'string' ? user.privateMetadata.collector_username : user.username ?? ''} comingSoon={comingSoon} email={email} bronzePriceLabel={bronzePriceLabel} completionUrl={completionUrl} lookingFor={lookingFor(user.privateMetadata)} firstName={user.firstName ?? ''} lastName={user.lastName ?? ''} preferences={resumableTeamPreferences(user.publicMetadata)} /></main><SiteFooter /></>;
 }

@@ -26,3 +26,8 @@ test('launch art accepts local brand images and rejects external URLs or travers
   assert.equal(launchArtwork(' /brand/launch-image.JPG '), '/brand/launch-image.JPG');
   for (const value of ['', 'https://example.com/launch.jpg', '//example.com/launch.jpg', '/brand/../secret.png', '/brand/image.svg', '/api/image.jpg']) assert.equal(launchArtwork(value), null);
 });
+
+test('analytics endpoints remain available during launch mode without opening other routes', () => {
+  for (const path of ['/_vercel/insights/script.js', '/_vercel/insights/view', '/_vercel/insights/event']) assert.equal(launchRouteDecision(path, true), 'allow');
+  assert.equal(launchRouteDecision('/_vercel/insights-extra', true), 'redirect');
+});
