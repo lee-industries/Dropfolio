@@ -39,3 +39,13 @@ Billing and confirmation routes remain available during `COMING_SOON=true`; memb
 ## Verification
 
 Unit tests use mocked Stripe/Clerk clients and cover account ownership, price matching, pending/failed/canceled status, repeated checkout, customer association, forged success URLs, signature verification, and launch routing. The desktop promotions were checked in Chrome for equal heights; mobile retains stacked cards. Type checking and production build pass. No real customer account or paid subscription was created. Before accepting customers, deploy and complete a test-mode end-to-end subscription, webhook, and cancellation check using a test price/key and a separate webhook signing secret; do not use test cards with live keys.
+
+## Contact and account-menu cleanup
+
+The footer and `/contact` use `info@dropfolio.cards` for general inquiries. Order, account, and payment-help links use `support@dropfolio.cards`. Contact is also available during coming-soon mode.
+
+Clerk’s user-button menu has a Manage billing action. It submits a same-origin POST to `/api/billing/portal`, which checks the signed-in, onboarded user and creates a fresh Stripe portal session for that user’s customer. The Dropfolio profile tab in the popup and dedicated account profile also include the billing form. No static customer-specific portal URL is exposed.
+
+Stripe’s public support email and URL were empty at the release check. Updating the account owner’s business profile through the Connect Accounts API was rejected by Stripe; use Dashboard → Settings → Business → Public details to set customer support email to `support@dropfolio.cards` and support URL to `https://www.dropfolio.cards/contact`. Website mail links are already configured independently of those Stripe account settings.
+
+The owner reported successful checkout during UAT. Cancellation has not yet been exercised end to end; the configured portal allows cancellation at the end of the paid period. Live Stripe charges and payouts are enabled, the webhook endpoint is enabled, and the production launch gate was off at inspection. No paid subscription or customer cancellation was created by the assistant.

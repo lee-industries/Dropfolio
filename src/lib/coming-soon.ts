@@ -3,7 +3,7 @@ export function isComingSoon(value = process.env.COMING_SOON) {
   return value?.trim().toLowerCase() === 'true';
 }
 
-const OPEN_ROUTES = ['/coming-soon', '/sign-in', '/sign-up', '/onboarding', '/membership', '/api/billing', '/__clerk'];
+const OPEN_ROUTES = ['/contact', '/coming-soon', '/sign-in', '/sign-up', '/onboarding', '/membership', '/api/billing', '/__clerk'];
 const ASSET_ROUTES = ['/brand', '/highlights', '/_next'];
 const PUBLIC_FILES = ['/favicon.ico', '/robots.txt', '/sitemap.xml', '/site.webmanifest', '/manifest.webmanifest'];
 const within = (pathname: string, root: string) => pathname === root || pathname.startsWith(`${root}/`);
